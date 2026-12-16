@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101522">
+  <title>YourTracks — Personal Productivity OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">Y</span><span>YourTracks<small>PERSONAL WORKSPACE</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav id="main-nav">
+        <button class="nav-item active" data-page="dashboard"><span>◫</span> Overview</button>
+        <button class="nav-item" data-page="tasks"><span>☷</span> All tasks <b id="nav-task-count">0</b></button>
+        <button class="nav-item" data-page="calendar"><span>▦</span> Calendar</button>
+        <button class="nav-item" data-page="timer"><span>◷</span> Time tracker</button>
+        <button class="nav-item" data-page="focus"><span>◎</span> Focus mode</button>
+        <div class="nav-separator"></div>
+        <div class="workspace-label">PERSONAL</div>
+        <button class="nav-item" data-page="habits"><span>✳</span> Habits</button>
+        <button class="nav-item" data-page="study"><span>▤</span> Study planner</button>
+        <button class="nav-item" data-page="goals"><span>⚑</span> Goals</button>
+        <button class="nav-item" data-page="journal"><span>✎</span> Journal & notes</button>
+        <div class="nav-separator"></div>
+        <div class="workspace-label">INSIGHTS</div>
+        <button class="nav-item" data-page="analytics"><span>▥</span> Analytics</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><div class="upgrade-icon">✦</div><strong>Your day, with direction.</strong><p>Small steps become meaningful progress.</p></div>
+        <div class="profile"><div class="avatar">Y</div><div><strong>My workspace</strong><small>Personal account</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="date-chip" id="today-label"></span><button class="icon-btn" id="theme-toggle" title="Toggle theme">◐</button><button class="primary-btn" id="quick-add">＋ New task</button></div>
+      </header>
+      <div class="content">
+        <section class="page active" id="page-dashboard">
+          <div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL COMMAND CENTER</div><h1>Make today <em>count.</em></h1><p class="muted">A clear view of your time, priorities, and progress.</p></div><div class="day-stamp"><span id="day-name">TODAY</span><strong id="day-number">04</strong><span id="month-name">DECEMBER</span></div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon violet">✓</span></div><strong id="stat-completed">0</strong><small><span id="stat-total">0</span> tasks created today</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Tracked time</span><span class="stat-icon blue">◷</span></div><strong id="stat-time">0h 00m</strong><small>Across all work sessions</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Focus sessions</span><span class="stat-icon orange">◎</span></div><strong id="stat-sessions">0</strong><small>Sessions recorded today</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Completion rate</span><span class="stat-icon green">↗</span></div><strong id="stat-rate">0%</strong><small>Based on today's tasks</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel task-panel"><div class="panel-heading"><div><h2>Today's priorities</h2><p class="muted">Keep your attention on what matters.</p></div><button class="text-btn" data-go="tasks">View all →</button></div><div id="today-task-list" class="task-list"></div><div class="panel-footer"><button class="subtle-btn" id="add-first-task">＋ Add a task</button></div></article>
+            <article class="panel focus-panel"><div class="panel-heading"><div><h2>Focus timer</h2><p class="muted">One thing at a time.</p></div><span class="live-dot">READY</span></div><div class="timer-face"><div class="timer-ring"><div><strong id="dash-timer">25:00</strong><small>MINUTES</small></div></div></div><div class="timer-controls"><button class="primary-btn" id="dash-focus-start">Start focus</button><button class="round-btn" id="dash-focus-reset">↺</button></div><div class="focus-note">25 min focus <span>•</span> 5 min break</div></article>
+            <article class="panel weekly-panel"><div class="panel-heading"><div><h2>Weekly activity</h2><p class="muted">Your tracked hours this week.</p></div><span class="soft-tag">THIS WEEK</span></div><div class="week-chart" id="week-chart"></div></article>
+            <article class="panel habit-mini"><div class="panel-heading"><div><h2>Daily habits</h2><p class="muted">Consistency beats intensity.</p></div><button class="text-btn" data-go="habits">Manage →</button></div><div id="habit-mini-list"></div></article>
+          </div>
+        </section>
+
+        <section class="page" id="page-tasks">
+          <div class="page-heading"><div><div class="eyebrow">PLAN & EXECUTE</div><h1>All tasks</h1><p class="muted">Capture it, prioritize it, then make it happen.</p></div><button class="primary-btn" id="tasks-add">＋ Create task</button></div>
+          <div class="toolbar"><input id="task-search" class="search-input" placeholder="⌕  Search tasks..."><select id="task-filter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="in-progress">In progress</option><option value="completed">Completed</option></select><select id="task-sort"><option value="date">Sort: Due date</option><option value="priority">Sort: Priority</option><option value="created">Sort: Recently added</option></select></div>
+          <div class="panel"><div id="all-task-list" class="task-list roomy"></div></div>
+        </section>
+
+        <section class="page" id="page-calendar">
+          <div class="page-heading"><div><div class="eyebrow">SEE THE BIG PICTURE</div><h1>Calendar</h1><p class="muted">Your tasks, arranged around your time.</p></div><div class="calendar-controls"><button class="round-btn" id="prev-month">‹</button><strong id="calendar-month"></strong><button class="round-btn" id="next-month">›</button></div></div>
+          <div class="panel calendar-panel"><div class="calendar-grid calendar-weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div><div class="calendar-grid" id="calendar-days"></div></div>
+        </section>
+
+        <section class="page" id="page-timer">
+          <div class="page-heading"><div><div class="eyebrow">TIME IS YOUR MOST VALUABLE RESOURCE</div><h1>Time tracker</h1><p class="muted">Track real effort, not just intentions.</p></div></div>
+          <div class="timer-layout"><article class="panel timer-main"><span class="soft-tag">CURRENT SESSION</span><select id="timer-task" class="wide-select"><option value="">Choose a task to track</option></select><div class="big-timer" id="main-timer">00:00:00</div><div class="timer-status" id="timer-status">Ready when you are</div><div class="large-controls"><button class="primary-btn" id="timer-start">▶ Start</button><button class="secondary-btn" id="timer-pause" disabled>Ⅱ Pause</button><button class="danger-btn" id="timer-stop" disabled>■ Stop & save</button></div><p class="muted tiny">Timer keeps its start time if you refresh the page. Stop to save a session to your history.</p></article><article class="panel"><div class="panel-heading"><div><h2>Session history</h2><p class="muted">Your recent tracked work.</p></div></div><div id="session-history" class="history-list"></div></article></div>
+        </section>
+
+        <section class="page" id="page-focus">
+          <div class="page-heading"><div><div class="eyebrow">PROTECT YOUR ATTENTION</div><h1>Focus mode</h1><p class="muted">Work in a focused block, then take a real break.</p></div></div>
+          <div class="panel pomodoro"><span class="soft-tag">POMODORO TIMER</span><div class="mode-tabs"><button class="mode-tab active" data-min="25">Focus · 25m</button><button class="mode-tab" data-min="5">Short break · 5m</button><button class="mode-tab" data-min="15">Long break · 15m</button></div><div class="pomodoro-time" id="pomodoro-time">25:00</div><div class="pomodoro-progress"><div id="pomodoro-bar"></div></div><div class="large-controls"><button class="primary-btn" id="pomo-start">▶ Start session</button><button class="secondary-btn" id="pomo-reset">↺ Reset</button></div><p class="muted tiny">Focus sessions are counted when the timer reaches zero.</p></div>
+        </section>
+
+        <section class="page" id="page-habits">
+          <div class="page-heading"><div><div class="eyebrow">BUILD YOUR ROUTINE</div><h1>Habits</h1><p class="muted">Show up for the small things, every day.</p></div><button class="primary-btn" id="habit-add">＋ Add habit</button></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Today's habits</h2><p class="muted" id="habit-date"></p></div><span class="soft-tag" id="habit-progress">0 / 0 DONE</span></div><div id="habit-list" class="habit-list"></div></div>
+        </section>
+
+        <section class="page" id="page-study">
+          <div class="page-heading"><div><div class="eyebrow">LEARN WITH INTENTION</div><h1>Study planner</h1><p class="muted">Organize subjects, chapters, and learning time.</p></div><button class="primary-btn" id="study-add">＋ Add subject</button></div>
+          <div class="panel"><div id="study-list" class="study-list"></div></div>
+        </section>
+
+        <section class="page" id="page-goals">
+          <div class="page-heading"><div><div class="eyebrow">MAKE PROGRESS VISIBLE</div><h1>Goals</h1><p class="muted">Turn bigger ambitions into measurable steps.</p></div><button class="primary-btn" id="goal-add">＋ Add goal</button></div>
+          <div class="goal-grid" id="goal-list"></div>
+        </section>
+
+        <section class="page" id="page-journal">
+          <div class="page-heading"><div><div class="eyebrow">REFLECT & RESET</div><h1>Journal & notes</h1><p class="muted">Capture thoughts, lessons, and daily reflections.</p></div></div>
+          <div class="panel journal-panel"><label for="journal-entry">Today's reflection</label><textarea id="journal-entry" rows="9" placeholder="What went well today? What did you learn? What could be better tomorrow?"></textarea><div class="journal-actions"><span class="muted tiny" id="journal-saved">Saved on this device</span><button class="primary-btn" id="journal-save">Save reflection</button></div></div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-heading"><div><div class="eyebrow">MEASURE WHAT MATTERS</div><h1>Analytics</h1><p class="muted">A more honest picture of where your time goes.</p></div><span class="soft-tag">ALL-TIME OVERVIEW</span></div>
+          <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Total tracked time</span><span class="stat-icon blue">◷</span></div><strong id="an-time">0h</strong><small>Across saved sessions</small></article><article class="stat-card"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon green">✓</span></div><strong id="an-completed">0</strong><small>All-time completed</small></article><article class="stat-card"><div class="stat-top"><span>Active habits</span><span class="stat-icon violet">✳</span></div><strong id="an-habits">0</strong><small>Habits in your routine</small></article><article class="stat-card"><div class="stat-top"><span>Goals in progress</span><span class="stat-icon orange">⚑</span></div><strong id="an-goals">0</strong><small>Keep moving forward</small></article></div>
+          <div class="panel"><div class="panel-heading"><div><h2>Time by task</h2><p class="muted">Based on recorded sessions.</p></div></div><div id="time-breakdown" class="breakdown"></div></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p class="muted">Preferences and data controls.</p></div></div>
+          <div class="settings-grid"><article class="panel"><h2>Appearance</h2><p class="muted">Choose how YourTracks looks.</p><div class="setting-row"><div><strong>Dark appearance</strong><small>Switch between light and dark themes.</small></div><label class="switch"><input type="checkbox" id="settings-theme"><span></span></label></div></article><article class="panel"><h2>Your data</h2><p class="muted">Your current prototype stores data in this browser.</p><div class="setting-row"><div><strong>Export workspace</strong><small>Download your tasks, sessions, habits and goals.</small></div><button class="secondary-btn" id="export-data">Export JSON</button></div><div class="setting-row"><div><strong>Import workspace</strong><small>Restore a previously exported JSON file.</small></div><label class="secondary-btn file-label">Choose file<input type="file" id="import-data" accept="application/json"></label></div><div class="setting-row"><div><strong>Clear all data</strong><small>This permanently clears local prototype data.</small></div><button class="danger-btn" id="clear-data">Clear data</button></div></article><article class="panel"><h2>Cloud sync readiness</h2><p class="muted">Cloud sync is not connected in this prototype. A secure backend, database, and account authentication must be configured before data can sync across devices.</p><div class="cloud-status"><span class="status-dot"></span><div><strong>Local mode active</strong><small>Browser storage · No account connected</small></div></div></article></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="task-dialog" class="modal"><form id="task-form" method="dialog"><div class="modal-head"><div><div class="eyebrow">TASK DETAILS</div><h2 id="task-modal-title">Create a task</h2></div><button type="button" class="close-btn" data-close="task-dialog">×</button></div><input type="hidden" id="task-id"><label>Task title<input id="task-title" required maxlength="100" placeholder="e.g. Practice JavaScript arrays"></label><label>Description<textarea id="task-description" rows="2" placeholder="Add a little context..."></textarea></label><div class="form-grid"><label>Category<select id="task-category"><option>Study</option><option>Coding</option><option>Personal</option><option>Work</option><option>Health</option><option>Other</option></select></label><label>Priority<select id="task-priority"><option>Medium</option><option>Low</option><option>High</option><option>Urgent</option></select></label><label>Due date<input id="task-due" type="date"></label><label>Estimated minutes<input id="task-estimate" type="number" min="0" placeholder="60"></label></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close="task-dialog">Cancel</button><button class="primary-btn" type="submit">Save task</button></div></form></dialog>
+  <dialog id="simple-dialog" class="modal"><form id="simple-form" method="dialog"><div class="modal-head"><div><div class="eyebrow" id="simple-eyebrow">NEW ITEM</div><h2 id="simple-title">Add item</h2></div><button type="button" class="close-btn" data-close="simple-dialog">×</button></div><div id="simple-fields"></div><div class="modal-actions"><button type="button" class="secondary-btn" data-close="simple-dialog">Cancel</button><button class="primary-btn" type="submit">Save</button></div></form></dialog>
+  <dialog id="profile-dialog" class="modal"><div class="modal-head"><div><div class="eyebrow">PROFILES</div><h2>Who is using YourTracks?</h2></div><button type="button" class="close-btn" data-close="profile-dialog">×</button></div><div id="profile-list" class="profile-list"></div><form id="profile-form"><div class="eyebrow" id="profile-form-title">ADD PROFILE</div><label>Name<input id="profile-name" maxlength="30" placeholder="e.g. Rafi" required></label><label>Avatar<div id="profile-emojis" class="pick-row"></div></label><label>Colour<div id="profile-colors" class="pick-row"></div></label><div class="modal-actions"><button type="button" class="secondary-btn" id="profile-cancel" hidden>Cancel edit</button><button class="primary-btn" type="submit" id="profile-submit">Add profile</button></div></form><p class="muted profile-note">Profiles keep data separate inside this browser only. They are not passwords or accounts.</p></dialog>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>
